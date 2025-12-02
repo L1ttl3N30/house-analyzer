@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Add a Property</h1>
+<p>Paste a property listing (from chat, FB group, website, etc.). The app will try to parse key details, and you can edit them later.</p>
+
+<form method="post">
+    {{ form.hidden_tag() }}
+    <div class="form-group">
+        {{ form.source.label }}<br>
+        {{ form.source(class="input-text") }}
+        {% for error in form.source.errors %}
+            <div class="error">{{ error }}</div>
+        {% endfor %}
+    </div>
+
+    <div class="form-group">
+        {{ form.raw_text.label }}<br>
+        {{ form.raw_text(class="input-textarea", rows="10") }}
+        {% for error in form.raw_text.errors %}
+            <div class="error">{{ error }}</div>
+        {% endfor %}
+    </div>
+
+    <div class="form-group">
+        {{ form.submit(class="btn") }}
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Scoring Weights</h1>
+
+<p>Adjust feature weights to change the final score calculation. After saving, all property scores will be recomputed.</p>
+
+<form method="post" class="weights-form">
+    {{ form.hidden_tag() }}
+
+    <div class="form-grid">
+        <div class="form-group">
+            {{ form.w_price_per_m2.label }}
+            {{ form.w_price_per_m2(class="input-text") }}
+        </div>
+        <div class="form-group">
+            {{ form.w_bedrooms.label }}
+            {{ form.w_bedrooms(class="input-text") }}
+        </div>
+        <div class="form-group">
+            {{ form.w_bathrooms.label }}
+            {{ form.w_bathrooms(class="input-text") }}
+        </div>
+        <div class="form-group">
+            {{ form.w_rating_location.label }}
+            {{ form.w_rating_location(class="input-text") }}
+        </div>
+        <div class="form-group">
+            {{ form.w_rating_condition.label }}
+            {{ form.w_rating_condition(class="input-text") }}
+        </div>
+        <div class="form-group">
+            {{ form.w_rating_value_for_money.label }}
+            {{ form.w_rating_value_for_money(class="input-text") }}
+        </div>
+        <div class="form-group">
+            {{ form.w_rating_noise.label }}
+            {{ form.w_rating_noise(class="input-text") }}
+        </div>
+        <div class="form-group">
+            {{ form.w_manual_rating.label }}
+            {{ form.w_manual_rating(class="input-text") }}
+        </div>
+    </div>
+
+    <h3>Normalization options</h3>
+    <div class="form-grid">
+        <div class="form-group">
+            {{ form.lower_price_per_m2_better.label }}
+            {% set lpmb = "true" if config.lower_price_per_m2_better else "false" %}
+            {{ form.lower_price_per_m2_better(class="input-select", value=lpmb) }}
+        </div>
+        <div class="form-group">
+            {{ form.lower_noise_better.label }}
+            {% set lnb = "true" if config.lower_noise_better else "false" %}
+            {{ form.lower_noise_better(class="input-select", value=lnb) }}
+        </div>
+    </div>
+
+    <div class="form-group">
+        {{ form.submit(class="btn") }}
+    </div>
+</form>
+{% endblock %}

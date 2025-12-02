@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Property #{{ prop.id }}</h1>
+
+<section class="block">
+    <h2>Raw Text</h2>
+    <pre class="raw-text">{{ prop.raw_text }}</pre>
+</section>
+
+<section class="block">
+    <h2>Parsed & Manual Fields</h2>
+
+    <form method="post">
+        {{ form.hidden_tag() }}
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Source</label>
+                <input type="text" value="{{ prop.source or '' }}" disabled class="input-text">
+            </div>
+
+            <div class="form-group">
+                {{ form.price.label }}
+                {{ form.price(class="input-text") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.price_raw.label }}
+                {{ form.price_raw(class="input-text") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.currency.label }}
+                {{ form.currency(class="input-text") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.area_m2.label }}
+                {{ form.area_m2(class="input-text") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.area_raw.label }}
+                {{ form.area_raw(class="input-text") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.bedrooms.label }}
+                {{ form.bedrooms(class="input-text") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.bathrooms.label }}
+                {{ form.bathrooms(class="input-text") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.parking.label }}
+                {{ form.parking(class="input-select") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.furnished.label }}
+                {{ form.furnished(class="input-select") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.location_text.label }}
+                {{ form.location_text(class="input-text") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.floor.label }}
+                {{ form.floor(class="input-text") }}
+            </div>
+
+            <div class="form-group">
+                {{ form.property_type.label }}
+                {{ form.property_type(class="input-select") }}
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            {{ form.notes.label }}<br>
+            {{ form.notes(class="input-textarea", rows="4") }}
+        </div>
+
+        <h3>Ratings (0–10)</h3>
+
+        <div class="form-grid">
+            <div class="form-group">
+                {{ form.rating_location.label }}
+                {{ form.rating_location(class="input-text") }}
+            </div>
+            <div class="form-group">
+                {{ form.rating_condition.label }}
+                {{ form.rating_condition(class="input-text") }}
+            </div>
+            <div class="form-group">
+                {{ form.rating_value_for_money.label }}
+                {{ form.rating_value_for_money(class="input-text") }}
+            </div>
+            <div class="form-group">
+                {{ form.rating_noise.label }}
+                {{ form.rating_noise(class="input-text") }}
+            </div>
+            <div class="form-group">
+                {{ form.overall_manual_rating.label }}
+                {{ form.overall_manual_rating(class="input-text") }}
+            </div>
+        </div>
+
+        <div class="score-panel">
+            <div>
+                <strong>Price per m²:</strong>
+                {% if prop.price_per_m2 is not none %}
+                    {{ "%.0f" | format(prop.price_per_m2) }}
+                {% else %}
+                    -
+                {% endif %}
+            </div>
+            <div>
+                <strong>Computed score:</strong>
+                {% if prop.computed_score is not none %}
+                    {{ "%.3f" | format(prop.computed_score) }}
+                {% else %}
+                    -
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="form-group">
+            {{ form.submit(class="btn") }}
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>All Properties</h1>
+
+<form method="get" class="filter-form">
+    <div>
+        <label>Min price:</label>
+        <input type="text" name="min_price" value="{{ min_price }}" class="input-small">
+    </div>
+    <div>
+        <label>Max price:</label>
+        <input type="text" name="max_price" value="{{ max_price }}" class="input-small">
+    </div>
+    <div>
+        <label>Min bedrooms:</label>
+        <input type="text" name="min_bedrooms" value="{{ min_bedrooms }}" class="input-small">
+    </div>
+    <div>
+        <label>Sort by:</label>
+        <select name="sort" class="input-small">
+            <option value="id" {% if sort == "id" %}selected{% endif %}>ID</option>
+            <option value="price" {% if sort == "price" %}selected{% endif %}>Price</option>
+            <option value="area" {% if sort == "area" %}selected{% endif %}>Area</option>
+            <option value="price_per_m2" {% if sort == "price_per_m2" %}selected{% endif %}>Price per m²</option>
+            <option value="score" {% if sort == "score" %}selected{% endif %}>Score</option>
+        </select>
+    </div>
+    <div>
+        <button type="submit" class="btn btn-secondary">Apply</button>
+    </div>
+</form>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Source</th>
+        <th>Price</th>
+        <th>Area (m²)</th>
+        <th>Price/m²</th>
+        <th>Bedrooms</th>
+        <th>Bathrooms</th>
+        <th>Manual rating</th>
+        <th>Score</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for p in properties %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.source or "-" }}</td>
+            <td>
+                {% if p.price is not none %}
+                    {{ "%.0f" | format(p.price) }} {{ p.currency or "" }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            <td>
+                {% if p.area_m2 is not none %}
+                    {{ "%.1f" | format(p.area_m2) }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            <td>
+                {% if p.price_per_m2 is not none %}
+                    {{ "%.0f" | format(p.price_per_m2) }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            <td>{{ p.bedrooms if p.bedrooms is not none else "-" }}</td>
+            <td>{{ p.bathrooms if p.bathrooms is not none else "-" }}</td>
+            <td>
+                {% if p.overall_manual_rating is not none %}
+                    {{ "%.1f" | format(p.overall_manual_rating) }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            <td>
+                {% if p.computed_score is not none %}
+                    {{ "%.3f" | format(p.computed_score) }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            <td><a href="{{ url_for('property_detail', property_id=p.id) }}">View / Edit</a></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{% if not properties %}
+<p>No properties yet. Try adding one from the Add page.</p>
+{% endif %}
+{% endblock %}

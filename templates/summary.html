@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Summary & Comparison</h1>
+
+<section class="block">
+    <h2>Overall statistics</h2>
+    {% if stats.count == 0 %}
+        <p>No properties in the database yet.</p>
+    {% else %}
+        <ul class="stats-list">
+            <li><strong>Total properties:</strong> {{ stats.count }}</li>
+
+            <li>
+                <strong>Price:</strong>
+                {% if stats.price_min is not none %}
+                    min {{ "%.0f" | format(stats.price_min) }},
+                    avg {{ "%.0f" | format(stats.price_avg) }},
+                    max {{ "%.0f" | format(stats.price_max) }}
+                {% else %}
+                    n/a
+                {% endif %}
+            </li>
+
+            <li>
+                <strong>Area (m²):</strong>
+                {% if stats.area_min is not none %}
+                    min {{ "%.1f" | format(stats.area_min) }},
+                    avg {{ "%.1f" | format(stats.area_avg) }},
+                    max {{ "%.1f" | format(stats.area_max) }}
+                {% else %}
+                    n/a
+                {% endif %}
+            </li>
+
+            <li>
+                <strong>Price per m²:</strong>
+                {% if stats.ppm_min is not none %}
+                    min {{ "%.0f" | format(stats.ppm_min) }},
+                    avg {{ "%.0f" | format(stats.ppm_avg) }},
+                    max {{ "%.0f" | format(stats.ppm_max) }}
+                {% else %}
+                    n/a
+                {% endif %}
+            </li>
+        </ul>
+    {% endif %}
+</section>
+
+<section class="block">
+    <h2>Top properties by score</h2>
+    {% if not top_properties %}
+        <p>No scores yet – try adding ratings and weights.</p>
+    {% else %}
+        <table class="table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Source</th>
+                <th>Price</th>
+                <th>Area (m²)</th>
+                <th>Price/m²</th>
+                <th>Manual rating</th>
+                <th>Score</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for p in top_properties %}
+                <tr>
+                    <td>{{ p.id }}</td>
+                    <td>{{ p.source or "-" }}</td>
+                    <td>
+                        {% if p.price is not none %}
+                            {{ "%.0f" | format(p.price) }} {{ p.currency or "" }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if p.area_m2 is not none %}
+                            {{ "%.1f" | format(p.area_m2) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if p.price_per_m2 is not none %}
+                            {{ "%.0f" | format(p.price_per_m2) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if p.overall_manual_rating is not none %}
+                            {{ "%.1f" | format(p.overall_manual_rating) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if p.computed_score is not none %}
+                            {{ "%.3f" | format(p.computed_score) }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td><a href="{{ url_for('property_detail', property_id=p.id) }}">View</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</section>
+{% endblock %}
